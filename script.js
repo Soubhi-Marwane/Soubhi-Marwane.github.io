@@ -481,11 +481,16 @@
     const card = document.querySelector('[data-avatar]');
     const a = SITE.avatar;
     if (!card) return;
-    if (!a || !(a.rows || []).length) { card.remove(); return; }
+    if (!a || (!(a.rows || []).length && !a.image)) { card.remove(); return; }
     const head = el('div', { class: 'avatar-head' });
     head.append(el('span', {}, a.title || ''));
     const screen = el('div', { class: 'avatar-screen' });
-    screen.append(bitmapSVG(a.rows, a.alt || SITE.name || 'Portrait'));
+    if (a.image) {
+      const img = el('img', { src: a.image, alt: a.alt || SITE.name || 'Portrait' });
+      screen.append(img);
+    } else {
+      screen.append(bitmapSVG(a.rows, a.alt || SITE.name || 'Portrait'));
+    }
     card.replaceChildren(head, screen);
   }
 
