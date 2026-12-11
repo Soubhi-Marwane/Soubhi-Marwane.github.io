@@ -16,9 +16,9 @@ window.SITE = {
   weather: { place: 'Luoyang', lat: 34.68, lon: 112.45 },
 
   now: [
-    ['Reading', 'The Happiness Hypothesis, Man\u2019s Search for Meaning, Meditations, Thinking Fast and Slow, Atomic Habits, Propaganda'],
+    ['Reading', '6 books on meaning, habits, and influence — Haidt, Frankl, Aurelius, Kahneman, Clear, Bernays'],
     ['Skills', 'Drawing anime (beginner), chess, gym 4 days a week'],
-    ['Goals', 'Land a first role in cybersecurity, ship a passive-income stream, and vibe-code small automation tools that save real time. Side quest: get lean, sharpen the stack, stay dangerous.'],
+    ['Goals', 'Break into cybersecurity, ship passive income, vibe-code small tools. Get lean, sharpen the stack.'],
     ['Thinking', 'Brushing up skills, structuring life better'],
   ],
 
