@@ -10,7 +10,7 @@ window.SITE = {
   },
 
   visitors: {
-    endpoint: '',
+    endpoint: 'https://homepage-counter.m4n715.workers.dev',
   },
 
   weather: { place: 'Luoyang', lat: 34.68, lon: 112.45 },
