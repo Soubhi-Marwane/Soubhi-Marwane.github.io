@@ -18,7 +18,7 @@ window.SITE = {
   now: [
     ['Reading', 'The Happiness Hypothesis, Man\u2019s Search for Meaning, Meditations, Thinking Fast and Slow, Atomic Habits, Propaganda'],
     ['Skills', 'Drawing anime (beginner), chess, gym 4 days a week'],
-    ['Goals', 'Get in shape, brush up knowledge, build passive income, break into cybersecurity, vibe-code small automation tools'],
+    ['Goals', 'Land a first role in cybersecurity, ship a passive-income stream, and vibe-code small automation tools that save real time. Side quest: get lean, sharpen the stack, stay dangerous.'],
     ['Thinking', 'Brushing up skills, structuring life better'],
   ],
 

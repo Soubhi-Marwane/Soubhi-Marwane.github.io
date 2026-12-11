@@ -773,7 +773,7 @@
 
   function createVisitors(host) {
     if (!host) return { setActive() {} };
-    const source = ENDPOINT ? remoteSource() : sampleSource();
+    const source = ENDPOINT ? remoteSource() : null;
     let ui = null, globe = null, state = null, countries = new Map();
     let active = false, stopLive = null, clock = 0;
     let held = null;            // what the lens shows instead of the latest visit: { kind: 'place' | 'country', key }
@@ -1017,10 +1017,15 @@
     }
 
     function goLive() {
-      if (active && state && !stopLive) stopLive = source.live(arrive, sync);
+      if (source && active && state && !stopLive) stopLive = source.live(arrive, sync);
     }
 
     function start() {
+      if (!source) {
+        host.replaceChildren(el('p', { class: 'vis-note' }, 'Visitor counter is not connected yet. Deploy the counter worker and set SITE.visitors.endpoint in data.js to show real visits.'));
+        ui = { status: null };
+        return;
+      }
       build();
       Promise.resolve()
         .then(() => source.load())
@@ -1048,9 +1053,7 @@
         if (on && !ui) start();
         globe?.setActive(on);
         if (on) {
-          goLive();
-          renderLens();
-          clock = setInterval(renderLens, 15000);
+          if (ui && ui.status) { goLive(); renderLens(); clock = setInterval(renderLens, 15000); }
         } else {
           if (stopLive) { stopLive(); stopLive = null; }
           clearInterval(clock);
